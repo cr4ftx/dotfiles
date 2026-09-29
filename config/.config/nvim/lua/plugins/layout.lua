@@ -178,6 +178,7 @@ return {
     "petertriho/nvim-scrollbar",
     event = { "BufReadPre", "BufNewFile" },
     opts = {},
+    branch = "v1",
     config = function()
       local scrollbar = require("scrollbar")
       local colors = require("tokyonight.colors").setup()

@@ -68,3 +68,5 @@ alias vim="nvim"
 alias p="pnpm"
 
 [[ -f ~/.env ]] && source ~/.env
+
+export PATH="$HOME/.local/bin:$PATH"
