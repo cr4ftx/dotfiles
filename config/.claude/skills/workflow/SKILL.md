@@ -134,4 +134,15 @@ Uncommitted changes or unpushed commits → tell me what would be lost and wait 
 
 Then prefer `ExitWorktree`; manual fallback from the main checkout: `git worktree remove <path>`, then `git worktree prune`.
 
-Delete the worktree, not the work: the branch stays.
+Last, freshen the default branch in the main checkout. Resolve it as in step 6, then:
+
+- Main checkout is on it → `git pull --ff-only`.
+- On another branch → `git fetch origin <default>:<default>`, which fast-forwards it without switching branches.
+
+Never check out or stash to get there. If it won't fast-forward — local commits on the default branch, or a dirty tree in the way — tell me and leave it as is; no merge, no rebase.
+
+Then delete the local branch only if its work is already on the default branch; otherwise it stays.
+
+- `git branch -d <branch>` succeeds → it was merged, done.
+- It refuses → check `gh pr view <branch> --json state`. `MERGED` means a squash or rebase merge left different commit hashes on the default branch, so `git branch -D <branch>` is safe, provided the earlier check found no unpushed commits.
+- Anything else (no PR, PR open or closed unmerged) → keep the branch.
