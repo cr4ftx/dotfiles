@@ -108,10 +108,32 @@ return {
   },
   {
     "nvim-treesitter/nvim-treesitter",
+    -- `master` is frozen and breaks on Nvim >= 0.12 (e.g. markdown injections)
+    branch = "main",
     dependencies = { "neovim-treesitter/treesitter-parser-registry" },
     lazy = false,
     build = ":TSUpdate",
     config = function()
+      require("nvim-treesitter").install({
+        "markdown",
+        "markdown_inline",
+        "yaml",
+        "toml",
+        "json",
+        "css",
+        "graphql",
+        "prisma",
+        "vue",
+        "javascript",
+        "typescript",
+        "tsx",
+        "lua",
+        "bash",
+        "dockerfile",
+        "proto",
+        "python",
+        "html",
+      })
       vim.api.nvim_create_autocmd("FileType", {
         pattern = {
           "markdown",
