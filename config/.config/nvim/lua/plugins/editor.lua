@@ -115,6 +115,12 @@ return {
     build = ":TSUpdate",
     config = function()
       require("nvim-treesitter").install({
+        -- Nvim bundles these parsers, but nvim-treesitter's queries shadow the
+        -- bundled ones and need matching parser versions (noice uses `vim`)
+        "vim",
+        "vimdoc",
+        "query",
+        "c",
         "markdown",
         "markdown_inline",
         "yaml",
